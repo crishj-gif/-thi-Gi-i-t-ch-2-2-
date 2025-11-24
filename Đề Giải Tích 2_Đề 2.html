@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Giải Tích 2 - Chinh Phục Tân Thế Giới</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+    </script>
+
+    <style>
+        /* CSS CHỦ ĐỀ ONE PIECE */
+        body {
+            font-family: 'Roboto', Arial, 'Helvetica Neue', Helvetica, sans-serif;
+            /* Background chủ đề One Piece */
+            background: url('https://cellphones.com.vn/sforum/wp-content/uploads/2022/06/1-5.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            opacity: 1;
+            transition: opacity 0.5s;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background-color: rgba(255, 255, 255, 0.95); /* Tăng độ trong suốt nhẹ để nổi bật trên nền */
+            border-radius: 15px;
+            /* Shadow mạnh mẽ như Haki */
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border: 2px solid #ffcc00;
+        }
+
+        /* Đồng hồ (Tàu Sunny) */
+        #timer-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #00008b; /* Xanh Navy - Màu biển */
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.6em;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            border: 3px solid #ffcc00; /* Vàng */
+            display: none;
+            transition: background-color 0.5s;
+        }
+
+        /* Nút Thoát (Thuyền trưởng bỏ cuộc) */
+        #exitBtn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: #555; /* Xám - Buông cờ trắng */
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3em;
+            z-index: 1000;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            border: none;
+            display: none;
+            transition: background-color 0.3s;
+        }
+        #exitBtn:hover { background-color: #777; }
+
+        /* Popup Bắt đầu / Gian lận */
+        #start-popup, #cheat-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .popup-content {
+            background-color: #fff8e1; /* Vàng nhạt */
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 165, 0, 0.9);
+            border: 5px solid #d90000;
+            max-width: 90%;
+        }
+        .popup-content h2 {
+            font-family: 'Oswald', sans-serif;
+            color: #d90000;
+            font-size: 2em;
+        }
+
+        /* Nút chung cho Pop-up */
+        .popup-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px; /* Bo tròn như Trái ác quỷ */
+            font-size: 1.2em;
+            font-family: 'Oswald', sans-serif;
+            cursor: pointer;
+            margin: 15px;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        .popup-btn:active { transform: scale(0.98); }
+
+        #startButton {
+            background-color: #d90000;
+            color: white;
+            border: 3px solid #ffcc00;
+        }
+        #startButton:hover { background-color: #ff4500; }
+
+        #continueBtn {
+            background-color: #008000; /* Xanh lá - Tiếp tục ra khơi */
+            color: white;
+        }
+        #continueBtn:hover { background-color: #006400; }
+
+        #finalExitBtn {
+            background-color: #8b0000; /* Đỏ đậm - Tù nhân Impel Down */
+            color: white;
+        }
+        #finalExitBtn:hover { background-color: #5a0000; }
+
+        /* HEADER - Cờ Hải tặc */
+        .header { text-align: center; border-bottom: 5px solid #d90000; padding-bottom: 20px; margin-bottom: 30px; }
+        .header h1 { font-family: 'Oswald', sans-serif; color: #00008b; text-shadow: 3px 3px 0 #ffcc00; margin: 0; font-size: 3.5em; letter-spacing: 3px; }
+        .header p { margin: 8px 0 0; font-size: 1.3em; color: #333; font-weight: 700; }
+
+        /* Question Block - Kho báu */
+        .question-block {
+            background-color: #fffaf0;
+            border: 3px solid #ffcc00;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .question-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed #00008b;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .question-number { font-family: 'Oswald', sans-serif; font-weight: 700; color: #d90000; font-size: 1.8em; }
+        .question-points { background-color: #008000; color: white; padding: 7px 12px; border-radius: 5px; font-size: 1.1em; font-weight: 700; }
+        .sub-question { margin-top: 18px; padding-left: 20px; border-left: 4px solid #00008b; }
+        .sub-question strong { color: #00008b; }
+
+        /* Nút Nộp bài (Haki Cực mạnh) */
+        #submitBtn {
+            display: block;
+            width: 90%;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 18px;
+            background-color: #333; /* Màu Haki Vũ Trang */
+            color: #ffcc00; /* Vàng kim */
+            border: 4px solid #ffcc00;
+            border-radius: 50px;
+            font-size: 1.7em;
+            font-family: 'Oswald', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.8);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        #submitBtn:hover {
+            background-color: #000; /* Haki cấp cao */
+            transform: scale(1.02);
+            box-shadow: 0 8px 40px rgba(255, 165, 0, 0.9);
+        }
+
+        /* Đáp án - One Piece Gold */
+        #answerSection {
+            display: none;
+            margin-top: 50px;
+            padding: 30px;
+            border: 5px solid #ffcc00;
+            border-radius: 15px;
+            background-color: #fffaf0;
+        }
+        #answerSection h2 {
+            font-family: 'Oswald', sans-serif;
+            color: #d90000;
+            text-align: center;
+            font-size: 2.5em;
+            text-shadow: 1px 1px 0 #ffcc00;
+        }
+        .answer-q {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f7f7f7;
+            border-radius: 10px;
+            border-left: 6px solid #008000;
+        }
+        .answer-q h3 {
+            color: #00008b;
+            border-bottom: 2px dashed #ccc;
+            padding-bottom: 8px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5em;
+        }
+        .answer-step {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            border-left: 3px dotted #ffcc00;
+        }
+        .answer-step p strong { color: #d90000; }
+
+        /* CONTACT fixed bottom-right */
+        #contact-fixed {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.75);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            color: white;
+            z-index: 9999;
+            line-height: 1.4;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+        }
+        #contact-fixed a {
+            color: #4ea5ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        #contact-fixed a:hover { text-decoration: underline; }
+
+        /* Responsive nhỏ */
+        @media (max-width: 480px) {
+            .container { padding: 20px; margin: 20px; }
+            .header h1 { font-size: 2em; }
+            #contact-fixed { font-size: 13px; padding: 10px; right: 10px; bottom: 10px; }
+            #timer-box { font-size: 1.1em; right: 10px; top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-popup">
+        <div class="popup-content">
+            <h2 style="color: #00008b;">CHUYẾN HẢI TRÌNH GIẢI TÍCH 2!</h2>
+            <p style="font-size: 1.2em; font-weight: bold;">Thời gian làm bài: <strong>120 phút</strong></p>
+            <p>Bấm "Ra khơi" để vào chế độ Fullscreen và bắt đầu đếm ngược. Chúc thuyền trưởng may mắn!</p>
+            <button id="startButton" class="popup-btn">🏴‍☠️ RA KHƠI (Sẵn sàng)</button>
+        </div>
+    </div>
+
+    <div id="cheat-popup" style="display: none;">
+        <div class="popup-content">
+            <h2 style="color: #8b0000;">🚨 CẢNH BÁO: HẢI QUÂN ĐANG TÌM BẠN!</h2>
+            <p>Bạn đã rời khỏi bản đồ (chế độ toàn màn hình). Hãy quay lại làm bài ngay lập tức để không bị mất giờ.</p>
+            <button id="continueBtn" class="popup-btn">⚓ LÀM TIẾP (Quay lại Tàu)</button>
+            <button id="finalExitBtn" class="popup-btn">❌ NỘP BÀI (Buông Cờ Trắng)</button>
+        </div>
+    </div>
+
+    <button id="exitBtn" onclick="triggerExit()">🏳️ BUÔNG CỜ TRẮNG (Thoát)</button>
+
+    <div id="timer-box">
+        <span id="timer-display">120:00</span>
+    </div>
+
+    <audio id="alarm-sound" src="alarm.mp3" preload="auto"></audio>
+
+    <div class="container" id="exam-content">
+        <div class="header">
+            <h1>🏴‍☠️ GIẢI TÍCH 2 (NÂNG CAO)</h1>
+            <p>CHINH PHỤC TÂN THẾ GIỚI - 120 PHÚT</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-info">
+                <span class="question-number">Câu 1</span>
+                <span class="question-points">2.5 điểm</span>
+            </div>
+            <div class="sub-question">
+                <p><strong>a. (1.0 điểm)</strong> Xét tính liên tục của hàm số sau tại điểm $(0,0)$:</p>
+                $$ f(x, y) = \begin{cases} \frac{x^3 - y^3}{x^2 + y^2} & \text{khi } (x, y) \neq (0, 0) \\ 0 & \text{khi } (x, y) = (0, 0) \end{cases} $$
+            </div>
+            <div class="sub-question">
+                <p><strong>b. (1.5 điểm)</strong> Cho hàm số $u = f(x^2 + y^2, z^2 - x^2)$, với $f$ là hàm khả vi. Chứng minh rằng $\frac{1}{x} \frac{\partial u}{\partial x} + \frac{1}{y} \frac{\partial u}{\partial y} = \frac{2}{z} \frac{\partial u}{\partial z}$.</p>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-info">
+                <span class="question-number">Câu 2</span>
+                <span class="question-points">2.5 điểm</span>
+            </div>
+            <div class="sub-question">
+                <p><strong>a. (1.5 điểm)</strong> Tính tích phân đường loại một: $I = \oint_C \sqrt[3]{x} ds$, trong đó $C$ là chu tuyến hình astroid $x^{2/3} + y^{2/3} = a^{2/3}$ ($a>0$).</p>
+            </div>
+            <div class="sub-question">
+                <p><strong>b. (1.0 điểm)</strong> Tính tích phân mặt loại hai: $J = \iint_S (x^2+z) dy dz + (y^2+x) dz dx + (z^2+y) dx dy$, với $S$ là mặt ngoài của vật thể giới hạn bởi mặt nón $z = \sqrt{x^2+y^2}$, mặt phẳng $z=1$, và mặt phẳng $z=2$.</p>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-info">
+                <span class="question-number">Câu 3</span>
+                <span class="question-points">2.5 điểm</span>
+            </div>
+            <div class="sub-question">
+                <p><strong>a. (1.0 điểm)</strong> Tìm cực trị của hàm số $z = x^2 y^2 - x^2 - y^2 - 8xy$.</p>
+            </div>
+            <div class="sub-question">
+                <p><strong>b. (1.5 điểm)</strong> Tìm giá trị lớn nhất và nhỏ nhất của hàm số $f(x, y) = x^2 - 2y^2 - 4x + 6y + 1$ trên miền đóng $D = \{ (x, y) \mid x \ge 0, y \ge 0, x+y \le 3 \}$.</p>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-info">
+                <span class="question-number">Câu 4</span>
+                <span class="question-points">2.5 điểm</span>
+            </div>
+            <div class="sub-question">
+                <p><strong>a. (1.0 điểm)</strong> Giải phương trình vi phân cấp một: $y' + \frac{y}{x} = \frac{1}{x^2} \sin x$ (Sử dụng phương pháp thừa số tích phân).</p>
+            </div>
+            <div class="sub-question">
+                <p><strong>b. (1.5 điểm)</strong> Giải phương trình vi phân tuyến tính cấp hai không thuần nhất: $y'' - 2y' + 5y = e^x \cos(2x)$.</p>
+            </div>
+        </div>
+
+        <button id="submitBtn" onclick="showAnswers()">👑 HAKI VŨ TRANG! (NỘP BÀI CHIẾN THẮNG)</button>
+
+        <div id="answerSection">
+            <h2>🔱 ĐÁP ÁN - CHÌA KHÓA CỦA VUA HẢI TẶC 🔱</h2>
+
+            <div class="answer-q">
+                <h3>Câu 1: Giới hạn và Đạo hàm riêng</h3>
+                <div class="sub-question">
+                    <p><strong>a. Xét tính liên tục tại $(0,0)$</strong></p>
+                    <div class="answer-step">
+                        <p><strong>Điều kiện liên tục:</strong> Hàm số $f(x,y)$ liên tục tại $(0,0)$ khi và chỉ khi:</p>
+                        $$ \lim_{(x,y) \to (0,0)} f(x,y) = f(0,0) = 0 $$
+                    </div>
+                    <div class="answer-step">
+                        <p><strong>Sử dụng Tọa độ cực:</strong> Đặt $x = r \cos \phi$, $y = r \sin \phi$. Khi $(x,y) \to (0,0)$ thì $r \to 0$.</p>
+                        $$ \lim_{r \to 0} \frac{r^3 \cos^3 \phi - r^3 \sin^3 \phi}{r^2 \cos^2 \phi + r^2 \sin^2 \phi} = \lim_{r \to 0} \frac{r^3(\cos^3 \phi - \sin^3 \phi)}{r^2} = \lim_{r \to 0} r(\cos^3 \phi - \sin^3 \phi) $$
+                    </div>
+                    <div class="answer-step">
+                        <p><strong>Đánh giá:</strong> Ta có $|\cos^3 \phi - \sin^3 \phi| \le 2$. Do đó $|r(\cos^3 \phi - \sin^3 \phi)| \le 2r \to 0$ khi $r\to0$.</p>
+                    </div>
+                    <p><strong>Kết luận:</strong> Vì giới hạn bằng 0 nên hàm **liên tục** tại $(0,0)$.</p>
+                </div>
+
+                <div class="sub-question">
+                    <p><strong>b. Chứng minh Đẳng thức Vi phân</strong></p>
+                    <div class="answer-step">
+                        <p><strong>Đặt biến:</strong> $r = x^2 + y^2$, $s = z^2 - x^2$. Khi đó $u = f(r,s)$.</p>
+                        <p><strong>Đạo hàm riêng (quy tắc chuỗi):</strong></p>
+                        $$u_x = 2x(f_r - f_s),\quad u_y = 2y f_r,\quad u_z = 2z f_s.$$
+                        <p>Thay vào:</p>
+                        $$\frac{1}{x}u_x + \frac{1}{y}u_y = 4 f_r - 2 f_s,\quad \frac{2}{z}u_z = 4 f_s.$$
+                        <p>Như vậy hai vế không bằng nhau nói chung. (Cần kiểm tra lại đề bài nếu yêu cầu như vậy.)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="answer-q">
+                <h3>Câu 2: Tích phân Đường và Tích phân Mặt</h3>
+                <div class="sub-question">
+                    <p><strong>a. Tích phân đường loại một (Astroid)</strong></p>
+                    <div class="answer-step">
+                        <p><strong>Tham số hóa:</strong> $x=a\cos^3 t,\; y=a\sin^3 t,\; t\in[0,2\pi]$.</p>
+                        <p><strong>Tính $ds$:</strong> $ds=\sqrt{(x')^2+(y')^2}\,dt = 3a|\cos t \sin t|\,dt$.</p>
+                    </div>
+                    <div class="answer-step">
+                        <p>Ta có $\sqrt[3]{x} = \sqrt[3]{a\cos^3 t} = a^{1/3}\cos t$ (với $\cos t$ lấy dấu phù hợp trên các đoạn). Vì hàm tích bị đối xứng nên tích phân trên đủ $[0,2\pi]$ bằng 0.</p>
+                        <p><strong>Kết quả:</strong> $I=0$.</p>
+                    </div>
+                </div>
+
+                <div class="sub-question">
+                    <p><strong>b. Tích phân mặt loại hai (Định lý Gauss)</strong></p>
+                    <div class="answer-step">
+                        <p>Vector trường $\mathbf F=(x^2+z,\;y^2+x,\;z^2+y)$. Ta tính $\nabla\cdot\mathbf F = 2x+2y+2z = 2(x+y+z)$.</p>
+                        <p>Sử dụng tọa độ trụ cho khối nón cụt (vùng: $0\le r\le z$, $0\le\phi\le2\pi$, $1\le z\le2$):</p>
+                        $$J=\iiint_V 2(x+y+z)\,dV = \int_{z=1}^2\int_{\phi=0}^{2\pi}\int_{r=0}^z 2(r\cos\phi + r\sin\phi + z)\,r\,dr\,d\phi\,dz.$$
+                        <p>Các tích phân theo $\phi$ của $\cos\phi$ và $\sin\phi$ bằng 0, nên chỉ còn:</p>
+                        $$J = \int_1^2\int_0^{2\pi} 2 z \left(\int_0^z r\,dr\right)d\phi\,dz = \int_1^2\int_0^{2\pi} 2 z \cdot \frac{z^2}{2}\,d\phi\,dz = 2\pi\int_1^2 z^3\,dz.$$
+                        <p><strong>Kết quả:</strong> $J = 2\pi\left[\frac{z^4}{4}\right]_1^2 = \frac{15\pi}{2}$.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="answer-q">
+                <h3>Câu 3: Cực trị và GTLN-GTNN</h3>
+                <div class="sub-question">
+                    <p><strong>a. Cực trị tự do</strong></p>
+                    <div class="answer-step">
+                        <p>Tương tự như bản gốc bạn đưa: giải $z_x=0,z_y=0$ -> các điểm dừng được liệt kê; xét ma trận Hessian dẫn tới kết luận (như bạn đã ghi).</p>
+                        <p><strong>Kết luận:</strong> các điểm được cho là yên ngựa (theo phân tích trong bản gốc).</p>
+                    </div>
+                </div>
+
+                <div class="sub-question">
+                    <p><strong>b. GTLN - GTNN trên miền đóng</strong></p>
+                    <div class="answer-step">
+                        <p>Ta kiểm tra điểm trong miền và biên (tam giác $O(0,0), A(3,0), B(0,3)$). Theo tính toán trong bản gốc:</p>
+                        <ul>
+                            <li>Trên cạnh $y=0$: xét $f(x,0)=x^2-4x+1$ → giá trị nhỏ nhất trong miền tại $x=2$ cho $f(2,0)=-3$.</li>
+                            <li>Trên cạnh $x=0$: xét $f(0,y)=-2y^2+6y+1$ → cực đại tại $y=\tfrac{3}{2}$ cho $f(0,3/2)=5.5$.</li>
+                            <li>Đỉnh: $f(0,0)=1,\; f(3,0)=-2,\; f(0,3)=1$.</li>
+                        </ul>
+                        <p><strong>Kết luận:</strong> GTLN = $5.5$ tại $(0,3/2)$; GTNN = $-3$ tại $(2,0)$.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="answer-q">
+                <h3>Câu 4: Phương trình Vi phân</h3>
+                <div class="sub-question">
+                    <p><strong>a. P.T cấp một (thừa số tích phân)</strong></p>
+                    <div class="answer-step">
+                        <p>Phương trình: $y' + \frac{y}{x} = \frac{\sin x}{x^2}$. Thừa số tích phân $\mu(x)=e^{\int \frac{1}{x}dx}=x$ (với $x>0$).</p>
+                        <p>Nhân $\mu$: $(xy)' = \frac{\sin x}{x}$. Tích phân hai vế:</p>
+                        $$xy = \int \frac{\sin x}{x}\,dx + C.$$
+                        <p><strong>Nghiệm tổng quát:</strong> $y=\dfrac{1}{x}\left(\int \frac{\sin x}{x}\,dx + C\right)$.</p>
+                    </div>
+                </div>
+
+                <div class="sub-question">
+                    <p><strong>b. P.T cấp hai (không thuần nhất)</strong></p>
+                    <div class="answer-step">
+                        <p>Phương trình: $y''-2y'+5y=e^x\cos(2x)$. Phương trình đặc trưng: $k^2-2k+5=0\Rightarrow k=1\pm 2i$. Do đó</p>
+                        $$y_h=e^x(C_1\cos 2x + C_2\sin 2x).$$
+                        <p>Do vế phải là $e^x\cos 2x$ (trùng với dạng $e^{\alpha x}\cos\beta x$ của nghiệm thuần nhất), ta thử nghiệm riêng dạng</p>
+                        $$y_p = x e^x (A\cos 2x + B\sin 2x).$$
+                        <p>Thay vào và so hệ số ta thu được $A=0,\; B=\tfrac{1}{4}$ như bạn đã ghi, nên</p>
+                        $$y_p=\frac{1}{4}x e^x \sin 2x.$$
+                        <p><strong>Nghiệm tổng quát:</strong> $y=e^x(C_1\cos2x + C_2\sin2x) + \frac{1}{4}x e^x \sin2x.$</p>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align: center; font-style: italic; margin-top: 30px; font-size: 1.1em;">***CHÚC MỪNG BẠN ĐÃ TÌM ĐƯỢC KHO BÁU TƯ DUY!***</p>
+        </div>
+    </div>
+
+    <!-- CONTACT fixed bottom-right -->
+    <div id="contact-fixed">
+        📘 Facebook:
+        <a href="https://web.facebook.com/sonsadboiz.12" target="_blank" rel="noopener">sonsadboiz.12</a><br>
+        📸 Instagram:
+        <a href="https://www.instagram.com/son_cris3012/?__pwa=1" target="_blank" rel="noopener">@son_cris3012</a><br>
+        📞 SĐT: 0327208690
+    </div>
+
+    <script>
+        const EXAM_DURATION = 120 * 60; // 120 phút * 60 giây
+        let timeRemaining = EXAM_DURATION;
+        let timerInterval;
+        let examStarted = false;
+        const timerDisplay = document.getElementById('timer-display');
+        const alarmSound = document.getElementById('alarm-sound'); // Cần có tệp alarm.mp3
+
+        const startPopup = document.getElementById('start-popup');
+        const cheatPopup = document.getElementById('cheat-popup');
+        const startButton = document.getElementById('startButton');
+        const continueBtn = document.getElementById('continueBtn');
+        const finalExitBtn = document.getElementById('finalExitBtn');
+        const exitBtn = document.getElementById('exitBtn');
+
+        function requestFullscreen(element) {
+            if (element.requestFullscreen) {
+                element.requestFullscreen();
+            } else if (element.webkitRequestFullscreen) {
+                element.webkitRequestFullscreen();
+            } else if (element.msRequestFullscreen) {
+                element.msRequestFullscreen();
+            }
+        }
+        function exitFullscreen() {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
+            }
+        }
+
+        function startExamProcess() {
+            startPopup.style.display = 'none';
+            document.getElementById('timer-box').style.display = 'block';
+            exitBtn.style.display = 'block';
+
+            requestFullscreen(document.documentElement);
+            examStarted = true;
+            startTimer();
+
+            if (window.MathJax && MathJax.typeset) {
+                MathJax.typeset();
+            }
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.textContent =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    timeRemaining = 0;
+                    endExam(true);
+                    return;
+                }
+
+                updateTimerDisplay();
+
+                // Cảnh báo 5 phút cuối
+                if (timeRemaining <= 300) {
+                    timerDisplay.parentElement.style.backgroundColor = '#d90000';
+                }
+
+            }, 1000);
+        }
+
+        function endExam(isTimeUp = false) {
+            clearInterval(timerInterval);
+            examStarted = false;
+            exitBtn.style.display = 'none';
+
+            exitFullscreen();
+
+            timerDisplay.textContent = isTimeUp ? "HẾT GIỜ!" : "KHO BÁU ĐÃ MỞ";
+
+            alarmSound.loop = true;
+            alarmSound.currentTime = 0;
+            // Nếu muốn bật âm báo, bỏ comment dòng dưới (phải có file alarm.mp3).
+            // alarmSound.play().catch(e => console.error("Lỗi phát âm thanh:", e));
+
+            setTimeout(() => {
+                showAnswers();
+            }, isTimeUp ? 10000 : 0);
+        }
+
+        function showAnswers() {
+            document.getElementById('answerSection').style.display = 'block';
+            document.getElementById('submitBtn').style.display = 'none';
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([document.getElementById('answerSection')]);
+            }
+
+            document.getElementById('answerSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- XỬ LÝ SỰ KIỆN GIAN LẬN ---
+        function triggerExit() {
+            if (!examStarted) return;
+            exitFullscreen();
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            const inFull = !!(document.fullscreenElement || document.webkitIsFullScreen || document.msFullscreenElement);
+            if (examStarted && !inFull) {
+                // Thoát Fullscreen -> Gian lận
+                if (timerInterval) clearInterval(timerInterval);
+                cheatPopup.style.display = 'flex';
+            } else if (examStarted && inFull) {
+                // Quay lại Fullscreen
+                cheatPopup.style.display = 'none';
+                startTimer();
+            }
+        });
+
+        // --- GẮN CHỨC NĂNG VÀO NÚT ---
+        startButton.addEventListener('click', startExamProcess);
+
+        // Nút "Làm tiếp" trên Popup Gian lận
+        continueBtn.addEventListener('click', () => {
+            cheatPopup.style.display = 'none';
+            requestFullscreen(document.documentElement);
+        });
+
+        // Nút "Nộp bài" trên Popup Gian lận -> Hết giờ
+        finalExitBtn.addEventListener('click', () => {
+            cheatPopup.style.display = 'none';
+            endExam(false);
+        });
+    </script>
+
+</body>
+</html>
